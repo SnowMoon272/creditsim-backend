@@ -22,7 +22,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     Verifica si una contraseña coincide con su hash.
     
     Args:
-        plain_password: Contraseña en texto plano (lo que el usuario escribe)
+        plain_password: Contraseña en texto plano
         hashed_password: Hash guardado en la base de datos
         
     Returns:

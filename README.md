@@ -4,15 +4,15 @@ API REST para simulación de créditos con sistema de amortización francés.
 
 ## Tecnologías
 
-| Categoría | Tecnología | Versión |
-|-----------|------------|---------|
-| Framework | FastAPI | ≥0.115.0 |
-| ORM | SQLAlchemy | ≥2.0.30 |
-| Base de datos | PostgreSQL | - |
-| Validación | Pydantic | ≥2.9.0 |
-| Autenticación | python-jose | ≥3.3.0 |
-| Hash contraseñas | passlib + bcrypt | ≥1.7.4 |
-| Testing | pytest + httpx | ≥8.3.0 |
+| Categoría        | Tecnología       | Versión  |
+| ---------------- | ---------------- | -------- |
+| Framework        | FastAPI          | ≥0.115.0 |
+| ORM              | SQLAlchemy       | ≥2.0.30  |
+| Base de datos    | PostgreSQL       | -        |
+| Validación       | Pydantic         | ≥2.9.0   |
+| Autenticación    | python-jose      | ≥3.3.0   |
+| Hash contraseñas | passlib + bcrypt | ≥1.7.4   |
+| Testing          | pytest + httpx   | ≥8.3.0   |
 
 ## Requisitos
 
@@ -75,34 +75,36 @@ creditsim-backend/
 ## Modelos de Base de Datos
 
 ### User
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | Integer | PK, autoincremental |
-| email | String | Único, indexado |
-| hashed_password | String | Hash bcrypt |
-| is_active | Boolean | Estado del usuario |
-| created_at | DateTime | Fecha de creación |
+
+| Campo           | Tipo     | Descripción         |
+| --------------- | -------- | ------------------- |
+| id              | Integer  | PK, autoincremental |
+| email           | String   | Único, indexado     |
+| hashed_password | String   | Hash bcrypt         |
+| is_active       | Boolean  | Estado del usuario  |
+| created_at      | DateTime | Fecha de creación   |
 
 ### Simulation
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | Integer | PK, autoincremental |
-| user_id | Integer | FK → users.id |
-| amount | Float | Monto del crédito |
-| annual_rate | Float | Tasa anual (%) |
-| term_months | Integer | Plazo en meses |
-| monthly_payment | Float | Cuota mensual |
-| total_interest | Float | Total intereses |
-| created_at | DateTime | Fecha de simulación |
+
+| Campo           | Tipo     | Descripción         |
+| --------------- | -------- | ------------------- |
+| id              | Integer  | PK, autoincremental |
+| user_id         | Integer  | FK → users.id       |
+| amount          | Float    | Monto del crédito   |
+| annual_rate     | Float    | Tasa anual (%)      |
+| term_months     | Integer  | Plazo en meses      |
+| monthly_payment | Float    | Cuota mensual       |
+| total_interest  | Float    | Total intereses     |
+| created_at      | DateTime | Fecha de simulación |
 
 ## API Endpoints
 
-| Método | Ruta | Descripción | Auth |
-|--------|------|-------------|------|
-| POST | `/auth/register` | Registro de usuario | ❌ |
-| POST | `/auth/login` | Iniciar sesión | ❌ |
-| POST | `/simulate` | Simular crédito | 🔒 |
-| GET | `/health` | Estado del servidor | ❌ |
+| Método | Ruta             | Descripción         | Auth |
+| ------ | ---------------- | ------------------- | ---- |
+| POST   | `/auth/register` | Registro de usuario | ❌   |
+| POST   | `/auth/login`    | Iniciar sesión      | ❌   |
+| POST   | `/simulate`      | Simular crédito     | 🔒   |
+| GET    | `/health`        | Estado del servidor | ❌   |
 
 ## Estado del Desarrollo
 
