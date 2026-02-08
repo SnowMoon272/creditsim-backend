@@ -1,0 +1,37 @@
+# Entorno virtual de Python
+venv/
+.venv/
+env/
+
+# Archivos de Python compilados
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Variables de entorno (¡NUNCA subir a Git!)
+.env
+.env.local
+.env.production
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Tests y cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribución
+dist/
+build/
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
