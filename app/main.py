@@ -4,7 +4,8 @@ Punto de entrada principal de la aplicación FastAPI.
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import create_tables
-from app.routers import auth
+from app.routers import auth, simulation
+from app.config import settings
 
 
 # Crear instancia de FastAPI
@@ -14,7 +15,15 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# TODO: Paso 7.3 - Configurar CORS
+# Configurar CORS para permitir peticiones desde el frontend
+# Los orígenes permitidos vienen de la variable de entorno CORS_ORIGINS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins_list,  # Lee desde .env
+    allow_credentials=True,
+    allow_methods=["*"],  # Permitir todos los métodos (GET, POST, PUT, DELETE, etc.)
+    allow_headers=["*"],  # Permitir todos los headers (Authorization, Content-Type, etc.)
+)
 
 
 # Evento de inicio: crear tablas en la base de datos
@@ -30,7 +39,7 @@ async def startup_event():
 
 # Incluir routers
 app.include_router(auth.router, prefix="/auth", tags=["Autenticación"])
-# TODO: Paso 7.2 - Incluir router de simulaciones
+app.include_router(simulation.router, prefix="", tags=["Simulación"])
 
 
 # Endpoint de prueba
