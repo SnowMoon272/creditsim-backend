@@ -21,7 +21,7 @@ class Simulation(Base):
     monthly_payment = Column(Float, nullable=False)  # Cuota mensual
     
     # Estado de auditoría
-    audit_status = Column(String, default="pending")  # pending, success, failed
+    audit_status = Column(String, default="pending")  # pending, approved, failed
     
     # Relación con usuario
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)

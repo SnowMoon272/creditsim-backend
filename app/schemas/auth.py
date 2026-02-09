@@ -1,3 +1,4 @@
+from typing import Optional
 from pydantic import BaseModel, EmailStr
 
 
@@ -29,7 +30,7 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     """Schema para datos dentro del token JWT."""
-    email: str | None = None
+    email: Optional[str] = None
 
 
 class UserResponse(BaseModel):
