@@ -1,12 +1,19 @@
 from datetime import datetime, timedelta
 
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
 from passlib.context import CryptContext
+from sqlalchemy.orm import Session
 
 from app.config import settings
+from app.database import get_db
 
 # Configuración de bcrypt para hashear contraseñas
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+# Esquema OAuth2 - indica dónde obtener el token
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 
 def hash_password(password: str) -> str:
@@ -72,3 +79,47 @@ def decode_access_token(token: str) -> dict | None:
         return payload
     except JWTError:
         return None
+
+
+def get_current_user(
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db)
+):
+    """
+    Dependency de FastAPI para obtener el usuario actual.
+    
+    - Extrae el token del header Authorization
+    - Decodifica y verifica el token
+    - Busca el usuario en la base de datos
+    - Retorna el usuario o lanza error 401
+    
+    Uso:
+        @app.get("/protected")
+        def protected_route(current_user: User = Depends(get_current_user)):
+            return {"email": current_user.email}
+    """
+    # Importamos aquí para evitar importación circular
+    from app.models.user import User
+    
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="No se pudo validar las credenciales",
+        headers={"WWW-Authenticate": "Bearer"}
+    )
+    
+    # Decodificar token
+    payload = decode_access_token(token)
+    if payload is None:
+        raise credentials_exception
+    
+    # Obtener email del token
+    email: str = payload.get("sub")
+    if email is None:
+        raise credentials_exception
+    
+    # Buscar usuario en la base de datos
+    user = db.query(User).filter(User.email == email).first()
+    if user is None:
+        raise credentials_exception
+    
+    return user
