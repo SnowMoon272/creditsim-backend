@@ -39,3 +39,35 @@ class SimulationRequest(BaseModel):
                 "term_months": 24
             }
         }
+
+
+class PaymentRow(BaseModel):
+    """Schema para una fila de la tabla de amortización."""
+    month: int
+    payment: float  # Cuota mensual
+    principal: float  # Abono a capital
+    interest: float  # Interés del mes
+    balance: float  # Saldo restante
+
+
+class SimulationSummary(BaseModel):
+    """Schema para el resumen de la simulación."""
+    monthly_payment: float  # Cuota mensual fija
+    total_payment: float  # Total a pagar
+    total_interest: float  # Total de intereses
+
+
+class SimulationResponse(BaseModel):
+    """
+    Schema para la respuesta completa de simulación.
+    
+    Incluye:
+    - Parámetros originales
+    - Resumen con totales
+    - Tabla de amortización completa
+    """
+    amount: float
+    annual_rate: float
+    term_months: int
+    summary: SimulationSummary
+    amortization_table: list[PaymentRow]
